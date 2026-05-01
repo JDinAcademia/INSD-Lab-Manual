@@ -1,0 +1,77 @@
+
+### run this on terminal to rename them into BIDS
+
+cd /Users/jdmacstudio/Desktop/fmriprep_test/rawdata/sub-003RTV85/ses-00A/func
+
+for d in sub-003RTV85_ses-00A_task-*; do
+  if [ -d "$d" ]; then
+    echo "Processing $d"
+
+    if [ -f "$d/bold.nii.gz" ]; then
+      mv "$d/bold.nii.gz" "${d}_bold.nii.gz"
+    fi
+
+    if [ -f "$d/bold.json" ]; then
+      mv "$d/bold.json" "${d}_bold.json"
+    fi
+
+    if [ -f "$d/events.tsv" ]; then
+      mv "$d/events.tsv" "${d}_events.tsv"
+    fi
+  fi
+done
+
+### then remove the empty folder
+
+find . -type d -empty -delete
+
+
+
+## Structure:
+
+/Users/jdmacstudio/Desktop/fmriprep_test/rawdata/sub-003RTV85/ses-00A/anat
+
+cd /Users/jdmacstudio/Desktop/fmriprep_test/rawdata/sub-005V6D2C/ses-00A/anat
+
+mv sub-005V6D2C_ses-00A_run-01/T1w.nii.gz sub-005V6D2C_ses-00A_run-01_T1w.nii.gz
+
+mv sub-005V6D2C_ses-00A_run-01/T1w.json sub-005V6D2C_ses-00A_run-01_T1w.json
+
+Remove folder:
+rmdir sub-005V6D2C_ses-00A_run-01
+
+
+### Field Map:
+
+cd /Users/jdmacstudio/Desktop/fmriprep_test/rawdata/sub-003RTV85/ses-00A/fmap
+
+for d in sub-003RTV85_ses-00A_acq-func_dir-run-*; do
+  if [ -d "$d" ]; then
+    runnum=$(echo "$d" | sed 's/.*run-//')
+
+    echo "Processing fieldmap run $runnum"
+
+    if [ -f "$d/AP-epi.nii.gz" ]; then
+      mv "$d/AP-epi.nii.gz" "sub-003RTV85_ses-00A_acq-func_dir-AP_run-${runnum}_epi.nii.gz"
+    fi
+
+    if [ -f "$d/AP-epi.json" ]; then
+      mv "$d/AP-epi.json" "sub-003RTV85_ses-00A_acq-func_dir-AP_run-${runnum}_epi.json"
+    fi
+
+    if [ -f "$d/PA-epi.nii.gz" ]; then
+      mv "$d/PA-epi.nii.gz" "sub-003RTV85_ses-00A_acq-func_dir-PA_run-${runnum}_epi.nii.gz"
+    fi
+
+    if [ -f "$d/PA-epi.json" ]; then
+      mv "$d/PA-epi.json" "sub-003RTV85_ses-00A_acq-func_dir-PA_run-${runnum}_epi.json"
+    fi
+  fi
+done
+
+find . -type d -empty -delete
+
+
+#### CHECK the TREE STRUCTURE
+cd /Users/jdmacstudio/Desktop/fmriprep_test/rawdata
+find . -print | sed -e 's;[^/]*/;|____;g;s;____|; |;g'

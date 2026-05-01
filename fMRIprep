@@ -1,0 +1,16 @@
+fMRIprep:
+
+docker run --rm -it \
+  -v /Users/jdmacstudio/Desktop/fmriprep_test/rawdata:/data:ro \
+  -v /Users/jdmacstudio/Desktop/fmriprep_test/derivatives:/out \
+  -v /Users/jdmacstudio/Desktop/fmriprep_test/work:/work \
+  -v /Users/jdmacstudio/Desktop/fmriprep_test/license.txt:/opt/freesurfer/license.txt:ro \
+  nipreps/fmriprep:latest \
+  /data /out/fmriprep participant \
+  --participant-label 003RTV85 \
+  --fs-license-file /opt/freesurfer/license.txt \
+  -w /work \
+  --output-spaces MNI152NLin2009cAsym:res-2 anat \
+  --nthreads 8 \
+  --omp-nthreads 4 \
+  --mem-mb 28000
