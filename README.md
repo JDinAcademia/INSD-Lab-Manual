@@ -107,3 +107,36 @@ docker run --rm -it \
   --omp-nthreads 4 \
   --mem-mb 28000
 ```
+## FUNC Folder Strcuture for Tasks
+here is an example of the task files after preprocess
+```
+task-nBack/
+  run-01/
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-brain_mask.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-brain_mask.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-confounds_timeseries.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-confounds_timeseries.tsv
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-coreg_boldref.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-coreg_boldref.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-hmc_boldref.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_desc-hmc_boldref.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_from-boldref_to-pepolarfunc4_mode-image_desc-fmap_xfm.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_from-boldref_to-pepolarfunc4_mode-image_desc-fmap_xfm.txt
+    sub-003RTV85_ses-00A_task-nBack_run-01_from-boldref_to-T1w_mode-image_desc-coreg_xfm.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_from-boldref_to-T1w_mode-image_desc-coreg_xfm.txt
+    sub-003RTV85_ses-00A_task-nBack_run-01_from-orig_to-boldref_mode-image_desc-hmc_xfm.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_from-orig_to-boldref_mode-image_desc-hmc_xfm.txt
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_boldref.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_boldref.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_desc-brain_mask.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_boldref.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_boldref.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_desc-brain_mask.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_desc-brain_mask.nii.gz
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_desc-preproc_bold.json
+    sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_desc-preproc_bold.nii.gz
+```
+we will use ```sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz``` (preprocessed file), ```sub-003RTV85_ses-00A_task-nBack_run-01_desc-brain_mask.nii.gz``` (mask files = analyze these voxel only to exclude skull, non-brain background, noise etc.,) and ```sub-003RTV85_ses-00A_task-nBack_run-01_desc-confounds_timeseries.tsv``` (motion-related confound) and the timeseries files saved in the raw data 
