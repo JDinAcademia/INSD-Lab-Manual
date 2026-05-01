@@ -140,3 +140,5 @@ task-nBack/
     sub-003RTV85_ses-00A_task-nBack_run-01_space-T1w_desc-preproc_bold.nii.gz
 ```
 we will use ```sub-003RTV85_ses-00A_task-nBack_run-01_space-MNI152NLin2009cAsym_res-2_desc-preproc_bold.nii.gz``` (preprocessed file), ```sub-003RTV85_ses-00A_task-nBack_run-01_desc-brain_mask.nii.gz``` (mask files = analyze these voxel only to exclude skull, non-brain background, noise etc.,) and ```sub-003RTV85_ses-00A_task-nBack_run-01_desc-confounds_timeseries.tsv``` (motion-related confound) and the timeseries files saved in the raw data 
+
+You can use SPM or FSL for firstlevel and group-level GLM for whole brain + ROI activation + beta extraction, or use Nilearn to run them and save the beta maps for later Representational similarity Analysis
